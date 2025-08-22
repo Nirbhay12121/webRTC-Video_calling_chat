@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"/>
+  <title>WebRTC Video Call with Chat</title>
+  <link rel="icon" href="data:," />
+  <style>
+    body { font-family: Arial, sans-serif; background: #f7f7f7; text-align: center; }
+    video { width: 300px; height: 200px; background: #000; margin: 10px; }
+    #controls { margin: 20px; }
+    #chatBox { width: 320px; height: 160px; border: 1px solid #ccc; margin: 10px auto;
+      overflow-y: auto; background: #fff; padding: 10px; text-align: left; }
+    #chatInput { width: 220px; padding: 6px; }
+    #sendChatBtn { padding: 6px 10px; }
+  </style>
+</head>
+<body>
+  <h1>WebRTC Video Call with Chat</h1>
+
+  <div id="controls">
+    <input type="text" id="roomInput" placeholder="Enter Room ID" />
+    <button id="joinBtn">Join Room</button>
+    <button id="startCallBtn">Start Call</button>
+    <button id="endCallBtn">End Call</button>
+    <button id="leaveBtn">Leave</button>
+
+  </div>
+
+  <div>
+    <video id="localVideo" autoplay playsinline muted></video>
+    <video id="remoteVideo" autoplay playsinline></video>
+  </div>
+
+  <h3>Chat</h3>
+  <div id="chatBox"></div>
+  <div>
+    <input type="text" id="chatInput" placeholder="Type a message" />
+    <button id="sendChatBtn">Send</button>
+  </div>
+
+  <!-- same-origin socket.io client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
